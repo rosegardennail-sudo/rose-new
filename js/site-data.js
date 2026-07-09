@@ -33,7 +33,7 @@ const SITE = {
     ],
     "Full Set / Fill": [
       ["Builder Gel Set", "$70+"],
-      ["Gel X Set", ",$60+"], 
+      ["Gel X Set", "$60+"], 
       ["Dip Power Set","$60+"],
       ["Fill", "$50+"]
     ],
