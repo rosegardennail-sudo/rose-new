@@ -74,10 +74,9 @@ const SITE = {
       ["30 Minutes", "$45"]
     ],
     "Head Spa": [
-      ["Deep Cleansing Scalp Therapy", "$70"],
-      ["Hydration & Soothing Scalp Therapy", "$85"],
-      ["Chinese Medicine Head Therapy", "$95"],
-      ["Specialized Scalp Care Treatment", "$110"]
+      ["Hydration Head Spa (60 min)","$85"],
+      ["Herbal Head Spa (70 min)","$95"],
+      ["Luxury Scalp Care Head Spa (90 min)","$110"]
     ]
   },
 
@@ -106,9 +105,8 @@ const SITE = {
   ],
 
   headSpaPackages: [
-    ["Deep Cleansing Scalp Therapy", "$70", ["Scalp Analysis", "Essential Oil Aromatherapy", "Relaxing Head Acupressure", "Neck and Shoulder Therapy", "Detoxing Shampoo", "Waterfall Halo", "Blow-Dry"]],
-    ["Hydration & Soothing Scalp Therapy", "$85", ["Scalp Analysis", "Essential Oil Aromatherapy", "Head Acupressure", "Neck and Shoulder Heat Therapy", "Facial Deep Cleansing", "Facial Mask", "Nourishing Hair Masque", "Herbal Steaming", "Waterfall Halo", "Blow-Dry"]],
-    ["Chinese Medicine Head Therapy", "$95", ["Scalp Analysis", "Essential Oil Aromatherapy", "Head Acupressure", "Neck and Shoulder Heat Therapy", "Facial Deep Cleansing", "Traditional Chinese Medicine Herbal Bath", "Nourishing Hair Masque", "Waterfall Halo", "Herbal Steaming", "Blow-Dry"]],
-    ["Specialized Scalp Care Treatment", "$110", ["Volcano Foot Care", "Scalp Analysis", "Essential Oil Aromatherapy", "Head Acupressure", "Neck and Shoulder Heat Therapy", "Facial Deep Cleansing", "Nourishing Hair Masque", "Waterfall Halo", "Herbal Steaming", "Jet Plasma Hair Care Treatment", "Nourishing Hair Oil"]]
+    ["Hydration Head Spa","$85 · 60 min",["Heated Eye Mask","Scalp Analysis","Aromatherapy","Scalp Massage","Neck & Shoulder Massage","Scalp Combing","Facial Cleansing","Facial Mask","Double Shampoo","Nourishing Hair Mask","Waterfall Therapy","Hair & Scalp Steam Treatment","Blow-Dry & Hair Oil"]],
+    ["Herbal Head Spa","$95 · 70 min",["Heated Eye Mask","Scalp Analysis","Aromatherapy","Scalp Massage","Neck & Shoulder Massage","Scalp Combing","Facial Cleansing","Facial Mask","Double Shampoo","Herbal Scalp Treatment","Soothing Temple Massage","Relaxing Ear Massage","Nourishing Hair Mask","Waterfall Therapy","Hair & Scalp Steam Treatment","Blow-Dry & Hair Oil"]],
+    ["Luxury Scalp Care Head Spa","$110 · 90 min",["Heated Eye Mask","Scalp Analysis","Aromatherapy","Scalp Massage","Neck & Shoulder Massage","Scalp Combing","Facial Cleansing","Facial Mask","Deep Scalp Cleansing","Double Shampoo","Herbal Scalp Treatment","Soothing Temple Massage","Relaxing Ear Massage","Nourishing Hair Mask","Waterfall Therapy","Hair & Scalp Steam Treatment","Hand & Arm Massage","Extended Neck & Shoulder Massage","Blow-Dry & Hair Oil"]]
   ]
 };
