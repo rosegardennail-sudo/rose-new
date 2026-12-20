@@ -29,10 +29,12 @@ const SITE = {
       ["Color Gel", "$35"],
       ["French Gel", "$45"],
       ["Dip Powder", "$50"],
-      ["French Dip", "$60"]
+      ["French Dip", "$60"],
+      ["Russian Cuticle Care (add-on for any hand service)", "+$15"]
     ],
     "Full Set / Fill": [
       ["Builder Gel Set", "$70+"],
+      ["Builder Gel Overlay", "$60"],
       ["Gel X Set", "$60+"], 
       ["Dip Power Set","$60+"],
       ["Fill", "$50+"]
