@@ -65,9 +65,11 @@ const SITE = {
       ["Full Leg", "$60+"],
       ["Leg Bikini", "$75+"]
     ],
-    "Little Ones": [
-      ["Manicure", "$12"],
-      ["Pedicure", "$20"],
+    "Little Ones (Under 10)": [
+      ["Regular Manicure", "$12"],
+      ["Regular Pedicure", "$20"],
+      ["Gel Manicure", "$30"],
+      ["Gel Pedicure", "$35"],
       ["Spa Pedicure", "$40"]
     ],
     "Massage": [
