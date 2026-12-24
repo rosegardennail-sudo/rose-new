@@ -1,4 +1,6 @@
 
+const BOOKING_URL = "https://rose-garden-booking-staging.darkdate256.chatgpt.site/";
+
 function $(s){return document.querySelector(s)}
 function $all(s){return document.querySelectorAll(s)}
 
@@ -11,8 +13,8 @@ function header(){
     ["Policies","policies.html"],
   ];
   const html=links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("");
-  $("#header").innerHTML=`<div class="nav"><a class="brand" href="index.html">${SITE.name}</a><nav class="links">${html}</nav><div class="nav-actions"><a class="call-link" href="${SITE.phoneLink}" aria-label="Call Rose Garden at ${SITE.phone}">Call us</a><button class="menu-btn" aria-label="Open navigation"><span></span><span></span><span></span></button></div></div>`;
-  $("#mobile").innerHTML=html;
+  $("#header").innerHTML=`<div class="nav"><a class="brand" href="index.html">${SITE.name}</a><nav class="links">${html}</nav><div class="nav-actions"><a class="book-link" href="${BOOKING_URL}" aria-label="Book nail services online">Book Now</a><a class="call-link" href="${SITE.phoneLink}" aria-label="Call Rose Garden at ${SITE.phone}">Call us</a><button class="menu-btn" aria-label="Open navigation"><span></span><span></span><span></span></button></div></div>`;
+  $("#mobile").innerHTML=html+`<a href="${BOOKING_URL}" class="mobile-book">Book Now</a><a href="${SITE.phoneLink}">Call us</a>`;
   $(".menu-btn").onclick=()=>$("#mobile").classList.toggle("open");
   window.addEventListener("scroll",()=>$("#header").classList.toggle("scrolled",scrollY>30));
 }
@@ -21,7 +23,7 @@ function footer(){
   $("#footer").innerHTML=`<div class="footer-inner">
     <div><div class="footer-brand">${SITE.name}</div><p>${SITE.subtitle}</p></div>
     <div><p><strong>Address:</strong> ${SITE.address}</p><p><strong>Parking:</strong> Continue to the far end of the parking lot by Sno Top.</p><p><strong>Phone:</strong> <a href="${SITE.phoneLink}">${SITE.phone}</a></p><p><strong>Email:</strong> ${SITE.email}</p><p><strong>Hours:</strong><br>${SITE.hours.join("<br>")}</p></div>
-    <div><div class="footer-links"><a href="${SITE.facebook}">Facebook</a><a href="${SITE.tiktok}">TikTok</a></div><p class="copyright">© 2026 ${SITE.name} ${SITE.subtitle}.</p></div>
+    <div><div class="footer-links"><a href="${BOOKING_URL}">Book Now</a><a href="${SITE.facebook}">Facebook</a><a href="${SITE.tiktok}">TikTok</a></div><p class="copyright">© 2026 ${SITE.name} ${SITE.subtitle}.</p></div>
   </div>`;
 }
 
@@ -30,6 +32,8 @@ function contactBlock(id){
     <div class="panel reveal">
       <p class="eyebrow">Contact Us</p>
       <h2>We Look Forward to Welcoming You</h2>
+      <a class="btn booking-cta" href="${BOOKING_URL}">Book an Appointment</a>
+      <p class="booking-note">For Head Spa and waxing, please call the salon.</p>
 
       <div class="contact-item">
         <strong>Address</strong>
@@ -82,7 +86,7 @@ function home(){
 ];
   $(".hero-bg").style.setProperty("--hero",`url('${heroImgs[0]}')`);
   let i=0;setInterval(()=>{$(".hero-bg").style.setProperty("--hero",`url('${heroImgs[++i%heroImgs.length]}')`)},3000);
-  $("#hero-content").innerHTML=`<img class="logo" src="assets/logo/logo.svg" alt="Rose Garden Logo"><p class="eyebrow">${SITE.city}</p><h1>Where Beauty<br>Meets Relaxation</h1><p class="hero-sub">Luxury nail, waxing, and head spa experience in Manlius, New York.</p><p class="scroll">Scroll</p>`;
+  $("#hero-content").innerHTML=`<img class="logo" src="assets/logo/logo.svg" alt="Rose Garden Logo"><p class="eyebrow">${SITE.city}</p><h1>Where Beauty<br>Meets Relaxation</h1><p class="hero-sub">Luxury nail, waxing, and head spa experience in Manlius, New York.</p><div class="hero-book"><a class="btn booking-cta" href="${BOOKING_URL}">Book Now</a></div><p class="scroll">Scroll</p>`;
   const services=[
     ["Manicure","assets/images/services/manicure.png","Classic manicures, gel color, dip powder, full sets, fills, and refined nail enhancements.","service-price.html"],
     ["Pedicure","assets/images/services/pedicure.png","From regular pedicures to luxurious spa treatments designed to leave your feet refreshed and relaxed.","service-price.html"],
@@ -95,7 +99,7 @@ function home(){
   contactBlock("#home-contact");
 }
 
-function enhancementStyles(){const style=document.createElement('style');style.textContent=`.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.call-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:999px;background:#8a6267;color:white!important;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}.call-link:hover{background:#704d53}.nav .brand{min-width:0}.nail-finder{margin:0 0 30px;scroll-margin-top:100px}.nail-finder h2{margin:0 0 10px}.nail-finder p{line-height:1.6}.finder-form{display:grid;gap:16px;margin:20px 0}.finder-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.finder-fields label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:15px}.finder-fields select{width:100%;min-width:0;border:1px solid #d8c6c2;border-radius:12px;background:#fff;color:#392f30;font:inherit;padding:12px;min-height:48px}.finder-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.finder-actions button{font:inherit;cursor:pointer;padding:12px 20px;border-radius:999px;border:1px solid #8a6267;background:#8a6267;color:#fff}.finder-actions button[type=reset]{background:transparent;color:#79595e}.finder-result{border:1px solid #e4d4d1;border-radius:14px;background:#fbf6f4;padding:16px;color:#392f30;margin-bottom:22px}.finder-result[hidden]{display:none}.finder-result h3{margin-top:0}.finder-result a{color:#795459;text-decoration:underline}.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;margin:16px 0}.guide-item{background:#fff;border:1px solid #e9ded7;border-radius:14px;padding:15px}.guide-item h3{font-size:17px;margin:0 0 6px}.guide-item p{font-size:14px;margin:6px 0;color:#5c5251}.guide-price{color:#8a6267;font-weight:700}.finder-menu-link{display:inline-block;text-decoration:underline}.service-copy .finder-home-link{display:inline-block;margin-top:10px;text-decoration:underline;color:inherit;font-weight:600}#price-grid{scroll-margin-top:100px}.parking-directions{display:block;margin-top:7px;text-decoration:underline}@media(max-width:700px){.nav-actions{gap:5px}.nav-actions .call-link{padding:9px 11px;font-size:13px}.finder-fields{grid-template-columns:1fr}.nail-finder{padding:18px!important}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-item{padding:12px}.guide-item h3{font-size:16px}.guide-item p{font-size:13px}}@media(max-width:350px){.guide-grid{grid-template-columns:1fr}.nav .brand{font-size:14px}}`;document.head.appendChild(style)}
+function enhancementStyles(){const style=document.createElement('style');style.textContent=`.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.book-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 16px;border-radius:999px;background:#8a6267;color:#fff!important;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none}.book-link:hover,.btn.booking-cta:hover{background:#704d53;color:#fff}.btn.booking-cta{background:#8a6267;border-color:#8a6267;color:#fff;font-weight:700;justify-content:center}.hero-book .booking-cta{min-height:52px;padding:0 36px;font-size:15px}.booking-note{margin:12px 0 20px;font-size:15px;line-height:1.5}.page-hero .booking-note{margin:12px auto 0;font-size:15px}.mobile .mobile-book{background:#8a6267;color:#fff;text-align:center;font-weight:700}.nav-actions .call-link{color:#704d53!important;border:1px solid #8a6267;background:rgba(255,250,245,.78)}.nav-actions .call-link:hover{background:#8a6267;color:#fff!important}@media(max-width:1100px){.nav .links{display:none}.nav .menu-btn{display:block}}@media(max-width:540px){.nav{width:calc(100% - 24px)}.nav-actions .call-link{display:none}.nav .brand{font-size:15px;letter-spacing:.08em}.nav .book-link{padding:9px 12px;font-size:13px}.nav .menu-btn{width:32px;padding:0}.nav .menu-btn span{width:23px}}.call-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border-radius:999px;background:#8a6267;color:white!important;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}.call-link:hover{background:#704d53}.nav .brand{min-width:0}.nail-finder{margin:0 0 30px;scroll-margin-top:100px}.nail-finder h2{margin:0 0 10px}.nail-finder p{line-height:1.6}.finder-form{display:grid;gap:16px;margin:20px 0}.finder-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.finder-fields label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:15px}.finder-fields select{width:100%;min-width:0;border:1px solid #d8c6c2;border-radius:12px;background:#fff;color:#392f30;font:inherit;padding:12px;min-height:48px}.finder-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.finder-actions button{font:inherit;cursor:pointer;padding:12px 20px;border-radius:999px;border:1px solid #8a6267;background:#8a6267;color:#fff}.finder-actions button[type=reset]{background:transparent;color:#79595e}.finder-result{border:1px solid #e4d4d1;border-radius:14px;background:#fbf6f4;padding:16px;color:#392f30;margin-bottom:22px}.finder-result[hidden]{display:none}.finder-result h3{margin-top:0}.finder-result a{color:#795459;text-decoration:underline}.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;margin:16px 0}.guide-item{background:#fff;border:1px solid #e9ded7;border-radius:14px;padding:15px}.guide-item h3{font-size:17px;margin:0 0 6px}.guide-item p{font-size:14px;margin:6px 0;color:#5c5251}.guide-price{color:#8a6267;font-weight:700}.finder-menu-link{display:inline-block;text-decoration:underline}.service-copy .finder-home-link{display:inline-block;margin-top:10px;text-decoration:underline;color:inherit;font-weight:600}#price-grid{scroll-margin-top:100px}.parking-directions{display:block;margin-top:7px;text-decoration:underline}@media(max-width:700px){.nav-actions{gap:5px}.nav-actions .call-link{padding:9px 11px;font-size:13px}.finder-fields{grid-template-columns:1fr}.nail-finder{padding:18px!important}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-item{padding:12px}.guide-item h3{font-size:16px}.guide-item p{font-size:13px}}@media(max-width:350px){.guide-grid{grid-template-columns:1fr}.nav .brand{font-size:14px}}`;document.head.appendChild(style)}
 
 function chooseNailService(current,goal){if(!current||!goal)return {keys:[],note:'Please answer both questions.'};if(current==='unknown')return {keys:[],note:'Please call us before choosing a service so we can assess your existing nail product.'};let note=current==='bare'?'':'Your existing product may need removal or assessment. Final pricing depends on the condition of your nails, length and add-ons.';if(goal==='maintain'){if(current==='builder')return {keys:['fill'],note:'For existing builder gel that can be safely maintained. We will check for lifting or damage.'};return {keys:[],note:'Fills are intended for suitable existing builder gel. Please call us to confirm the best option for your current nail product.'}};let keys={regular:['regular'],gel:['gel'],dip:['dip'],strength:['overlay'],length:['builder-set','gel-x','dip-set']}[goal]||[];return {keys,note}}
 
@@ -104,6 +108,7 @@ function nailServiceGuide(box){const items=[['regular','Regular Manicure','Manic
 function prices(){
   if(!document.body.classList.contains("prices"))return;
   const box=$("#price-grid");
+  $(".page-hero").insertAdjacentHTML("beforeend", `<a class="btn booking-cta" href="${BOOKING_URL}">Book an Appointment</a><p class="booking-note">For Head Spa and waxing, please call the salon.</p>`);
   nailServiceGuide(box);
   box.innerHTML=Object.entries(SITE.prices).map(([title,rows])=>`<div class="card reveal"><h3>${title}</h3>${rows.map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>`).join("");
   box.insertAdjacentHTML("beforeend",`<div class="card reveal"><h3>FAQ</h3>${SITE.faq.map((f,i)=>`<details ${i===1?"open":""}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div>`);
@@ -116,6 +121,8 @@ function policies(){
 
 function headspa(){
   if(!document.body.classList.contains("headspa")) return;
+
+  $(".page-hero").insertAdjacentHTML("beforeend", `<a class="btn booking-cta" href="${SITE.phoneLink}">Call to Book Head Spa</a><p class="booking-note">Head Spa appointments are available by phone or in the salon only.</p>`);
 
   const steps = [
     ["Consultation","assets/images/head-spa/scalp-analysis.png","We begin with a brief scalp and hair assessment to understand your concerns and goals."],
